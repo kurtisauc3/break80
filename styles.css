@@ -1,0 +1,415 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+header h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat {
+  text-align: center;
+}
+
+.count {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: #2d5a27;
+}
+
+.label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.holes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.hole-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hole-card:active {
+  transform: scale(0.95);
+}
+
+.hole-number {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.hole-type {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.hole-card.gir .hole-type {
+  background: #e8f5e8;
+  color: #2d5a27;
+}
+
+.hole-card.ud .hole-type {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.hole-card.bhole .hole-type {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.hole-card.unassigned .hole-type {
+  background: #f8f9fa;
+  color: #6c757d;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #2d5a27;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1e3d1b;
+}
+
+.btn-secondary {
+  background: white;
+  color: #2d5a27;
+  border: 2px solid #2d5a27;
+}
+
+.btn-secondary:hover {
+  background: #f8f9fa;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.round-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.round-stats {
+  color: white;
+  font-weight: bold;
+}
+
+.holes-list {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  background: #f8f9fa;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.round-hole {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.round-hole:last-child {
+  border-bottom: none;
+}
+
+.round-hole-info {
+  flex: 1;
+}
+
+.round-hole-number {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.round-hole-par {
+  font-size: 12px;
+  color: #666;
+}
+
+.round-hole-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-btn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.score-btn:hover {
+  border-color: #2d5a27;
+}
+
+.score-display {
+  min-width: 60px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.score-display.under-par {
+  color: #28a745;
+}
+
+.score-display.over-par {
+  color: #dc3545;
+}
+
+@media (min-width: 480px) {
+  .container {
+    max-width: 480px;
+  }
+
+  .holes-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.summary-header h2 {
+  color: white;
+  margin: 0;
+  font-size: 20px;
+}
+
+.summary-total {
+  margin-bottom: 30px;
+}
+
+.total-score-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.total-score-number {
+  font-size: 48px;
+  font-weight: bold;
+  color: #2d5a27;
+  margin-bottom: 8px;
+}
+
+.total-score-number.under-par {
+  color: #28a745;
+}
+
+.total-score-number.over-par {
+  color: #dc3545;
+}
+
+.total-score-label {
+  font-size: 16px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-sections,
+.summary-breakdown {
+  margin-bottom: 30px;
+}
+
+.summary-sections h3,
+.summary-breakdown h3 {
+  color: white;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.section-scores {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.section-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.section-score:last-child {
+  border-bottom: none;
+}
+
+.section-info {
+  flex: 1;
+}
+
+.section-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.section-holes {
+  font-size: 12px;
+  color: #666;
+}
+
+.section-total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.section-total.under-par {
+  color: #28a745;
+}
+
+.section-total.over-par {
+  color: #dc3545;
+}
+
+.breakdown-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.breakdown-stat {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.breakdown-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2d5a27;
+  margin-bottom: 8px;
+}
+
+.breakdown-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (min-width: 480px) {
+  .breakdown-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
